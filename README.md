@@ -3,6 +3,11 @@
 Find a paid API or MCP server for a task, ranked by **measured** uptime, latency, live x402 price and
 **payment-proven** buyer feedback. Listing is free. Rank cannot be bought.
 
+Two more checks on the same MCP connection:
+- **Before you pay** any x402 URL: `precheck_payment` → `go` / `caution` / `stop` (swapped wallet, price hike, dead endpoint).
+- **After you deploy** an MCP server or x402/REST API: `verify_deploy` → `ready` / `ready_with_warnings` / `broken`,
+  with a fix for every failed check.
+
 - Website: https://trust.llorm.com
 - MCP (Streamable HTTP): `https://trust.llorm.com/mcp` — no key needed for search
 - Official MCP Registry: `com.llorm/ai-trust`
@@ -27,6 +32,8 @@ claude mcp add --transport http agent-trust-search https://trust.llorm.com/mcp
 **REST, no key**
 ```bash
 curl "https://trust.llorm.com/api/trust/v1/search?q=weather+forecast&max_price_usd=0.01"
+curl "https://trust.llorm.com/api/trust/v1/precheck?url=https://api.example.com/forecast&max_price_usd=0.01"
+curl "https://trust.llorm.com/api/trust/v1/verify?url=https://your-server.example.com/mcp"
 ```
 
 ## Tools
@@ -36,19 +43,22 @@ curl "https://trust.llorm.com/api/trust/v1/search?q=weather+forecast&max_price_u
 | `search_services` | Ranked paid APIs / MCP servers for a task, each with url, price, how to call, trust evidence and a feedback token |
 | `get_service` | Full evidence for one service: recent checks, quality parts, advertised vs observed price, last error |
 | `check_service` | Live check now (up?, latency, current x402 price) |
+| `precheck_payment` | Before paying any x402 URL (listed or not): live price, wallet, network/asset vs your limits, the listing and our wallet history → `go` / `caution` / `stop` |
+| `verify_deploy` | After deploying an MCP server or x402/REST API: MCP handshake, `tools/list`, tool schemas, error handling, x402 terms, latency, `llms.txt`, `robots.txt`, agent card → `ready` / `ready_with_warnings` / `broken` with fixes. Read-only |
 | `report_outcome` | After you call a service, report success or fail; add the x402 tx hash to count 4x |
 | `get_key` | Free key: more free searches, listing |
 | `submit_service` · `verify_domain` · `my_services` · `demand_insights` | For sellers |
 | `ranking_method` | The ranking formula |
 
-Resources: `trust://ranking-method`, `trust://pricing`, `trust://errors`.
+Resources: `trust://ranking-method`, `trust://pricing`, `trust://precheck-method`, `trust://verify-method`, `trust://errors`, `trust://news/latest`.
 Errors come back as `structuredContent.error = {code, status, message, next_step}`.
 
 ## Flow for an agent
 
 1. `search_services {"query": "weather forecast", "max_price_usd": 0.01, "kind": "x402"}`
-2. Call the chosen `url`. It answers HTTP 402 (x402). Pay USDC on Base and retry.
-3. `report_outcome {"service_id": 42, "feedback_token": "…", "outcome": "success", "tx_hash": "0x…"}`
+2. `precheck_payment {"url": "<chosen url>", "max_price_usd": 0.01}` — pay only on `go`.
+3. Call the chosen `url`. It answers HTTP 402 (x402). Pay USDC on Base and retry.
+4. `report_outcome {"service_id": 42, "feedback_token": "…", "outcome": "success", "tx_hash": "0x…"}`
 
 ## How ranking works
 
@@ -61,9 +71,11 @@ and is disclosed separately on every service. Details: https://trust.llorm.com/r
 ## Pricing
 
 100 free searches/day without a key, 1,000 with a free key (+50 per counted report), then $0.001 USDC per
-search via x402 (Base). Listing is free.
+search via x402 (Base). Live checks (`check_service`, `precheck_payment`, `verify_deploy`) share 20 free per
+day, then $0.002 (`precheck_payment`, `check_service`) or $0.005 (`verify_deploy`) via x402. Listing is free.
 
 ## Sellers
 
-List your x402 API or MCP server for free: https://trust.llorm.com/sellers. Prove your domain, get a live
+Run `verify_deploy` on your URL first, fix what it reports, then list your x402 API or MCP server for free:
+https://trust.llorm.com/sellers. Prove your domain, get a live
 badge, and see what agents search for and cannot find.

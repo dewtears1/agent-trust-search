@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.llorm/ai-trust",
   "title": "Agent Trust Search",
-  "description": "Find paid APIs and MCP servers for agents, ranked by measured uptime, price and paid feedback.",
-  "version": "1.1.0",
+  "description": "Paid API/MCP search ranked by measured uptime and price; x402 pre-payment checks; MCP launch checks.",
+  "version": "1.2.0",
   "websiteUrl": "https://trust.llorm.com/",
   "remotes": [
     {
