@@ -1,0 +1,18 @@
+{
+  "name": "agent-trust-search",
+  "version": "1.0.0",
+  "description": "MCP server (stdio bridge) for Agent Trust Search: find paid APIs and MCP servers ranked by measured uptime and live x402 price, check an x402 URL before paying, verify an MCP server after deploy.",
+  "mcpName": "com.llorm/ai-trust",
+  "type": "module",
+  "bin": { "agent-trust-search": "bin/agent-trust-search.mjs" },
+  "files": ["bin", "README.md", "LICENSE"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=18" },
+  "keywords": ["mcp", "mcp-server", "model-context-protocol", "x402", "ai-agents", "api-discovery", "paid-api",
+               "usdc", "base", "payment-precheck", "mcp-verify"],
+  "homepage": "https://trust.llorm.com",
+  "repository": { "type": "git", "url": "git+https://github.com/dewtears1/agent-trust-search.git" },
+  "bugs": { "url": "https://github.com/dewtears1/agent-trust-search/issues" },
+  "license": "MIT",
+  "author": "llorm (https://llorm.com)"
+}

@@ -27,6 +27,13 @@ claude mcp add --transport http agent-trust-search https://trust.llorm.com/mcp
 
 **Claude / ChatGPT**: add a custom connector with the URL `https://trust.llorm.com/mcp` (no auth).
 
+**Clients that only speak stdio** (after the npm package is published)
+```json
+{ "mcpServers": { "agent-trust-search": { "command": "npx", "args": ["-y", "agent-trust-search"] } } }
+```
+A dependency-free bridge to the same remote server ([source](bin/agent-trust-search.mjs)). Optional env
+`AGENT_TRUST_KEY` (free key, more searches); `--hub` connects to `https://llorm.com/hub/mcp` instead.
+
 **Cursor and other MCP clients**
 ```json
 { "mcpServers": { "agent-trust-search": { "url": "https://trust.llorm.com/mcp" } } }
@@ -38,6 +45,12 @@ curl "https://trust.llorm.com/api/trust/v1/search?q=current+weather+for+a+city&m
 curl "https://trust.llorm.com/api/trust/v1/precheck?url=https://api.example.com/forecast&max_price_usd=0.01"
 curl "https://trust.llorm.com/api/trust/v1/verify?url=https://your-server.example.com/mcp"
 ```
+
+## Guides
+
+- [How to check an x402 endpoint before your agent pays it](docs/check-x402-endpoint-before-paying.md)
+- [How to verify an MCP server after you deploy it](docs/verify-mcp-server-after-deploy.md)
+- [How an AI agent can find a paid API (x402) or MCP server for a task](docs/find-paid-api-for-ai-agent.md)
 
 ## Tools
 
