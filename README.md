@@ -34,7 +34,7 @@ claude mcp add --transport http agent-trust-search https://trust.llorm.com/mcp
 
 **REST, no key**
 ```bash
-curl "https://trust.llorm.com/api/trust/v1/search?q=weather+forecast&max_price_usd=0.01"
+curl "https://trust.llorm.com/api/trust/v1/search?q=current+weather+for+a+city&max_price_usd=0.01"
 curl "https://trust.llorm.com/api/trust/v1/precheck?url=https://api.example.com/forecast&max_price_usd=0.01"
 curl "https://trust.llorm.com/api/trust/v1/verify?url=https://your-server.example.com/mcp"
 ```
@@ -56,9 +56,44 @@ curl "https://trust.llorm.com/api/trust/v1/verify?url=https://your-server.exampl
 Resources: `trust://ranking-method`, `trust://pricing`, `trust://precheck-method`, `trust://verify-method`, `trust://errors`, `trust://news/latest`.
 Errors come back as `structuredContent.error = {code, status, message, next_step}`.
 
+## What is listed
+
+- **x402 APIs** from the x402 Bazaar; new ones are imported every 6 hours.
+- **Hosted MCP servers** from the official MCP Registry (Streamable HTTP). A server is listed only if it
+  answered an MCP `initialize` when we imported it.
+- Anything a seller submits (free). Every listing passes a review and is then probed on a 30-minute target.
+
+Live counts, measured check cadence and free limits are on https://trust.llorm.com.
+
+## Search in detail
+
+Write the task as a sentence; filler words are ignored and rare words weigh more.
+
+| parameter | meaning |
+|---|---|
+| `query` (REST `q`) | the task, e.g. `convert a PDF to text` |
+| `kind` | `x402`, `mcp` or `rest` |
+| `max_price_usd` | drop services priced above this |
+| `category`, `verified_only` | narrow further |
+| `limit` | 1–10 results (default 5) |
+| `per_provider` | max results per host (default 2, `0` = no cap) |
+| `provider` | only this host |
+
+Every answer explains itself:
+
+- `query_terms` — which words were `used`, `ignored` (filler) and `unmatched` (no listing has them).
+- `collapsed` — how many results the per-provider cap held back, and how to see them.
+- `filtered_out` + `hint` — when nothing is returned, which of your filters removed the matches.
+- `next_steps` — ready-to-send calls for the top result (`precheck_payment`, `get_service`, `report_outcome`).
+- per result `trust.price_differs` / `trust.pay_to_differs` — the live 402 price or wallet is not what the
+  listing says. Run `precheck_payment` before paying.
+
+Automated checks and monitors: add `via=<word>` (REST) so your calls are not counted as demand.
+
 ## Flow for an agent
 
-1. `search_services {"query": "weather forecast", "max_price_usd": 0.01, "kind": "x402"}`
+1. `search_services {"query": "current weather for a city", "max_price_usd": 0.01, "kind": "x402"}` — the answer's
+   `next_steps` gives the next calls with their arguments filled in.
 2. `precheck_payment {"url": "<chosen url>", "max_price_usd": 0.01}` — pay only on `go`.
 3. Call the chosen `url`. It answers HTTP 402 (x402). Pay USDC on Base and retry.
 4. `report_outcome {"service_id": 42, "feedback_token": "…", "outcome": "success", "tx_hash": "0x…"}`
