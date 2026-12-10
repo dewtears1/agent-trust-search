@@ -1,7 +1,13 @@
 # Agent Trust Search
 
-Find a paid API or MCP server for a task, ranked by **measured** uptime, latency, live x402 price and
-**payment-proven** buyer feedback. Listing is free. Rank cannot be bought.
+Part of **LLORM** (Live Lookup, Observed Reliability for Machines). Check before you call or pay. Measured, not bought.
+
+Find a paid API or MCP server for a task, ranked by what we **measure** ourselves: uptime, latency, the live x402
+price and wallet. Buyer reports count too, weighted by on-chain payment proof; most listings have none yet, and
+the answer says so. Listing is free. Rank cannot be bought.
+
+**What this is not:** we do not verify that a service's output is correct, and we do not vouch for a seller's
+intent. A listing means the endpoint answered our checks and passed a review of its public description.
 
 Two more checks on the same MCP connection:
 - **Before you pay** any x402 URL: `precheck_payment` → `go` / `caution` / `stop` (swapped wallet, price hike, dead endpoint).
@@ -71,10 +77,14 @@ Errors come back as `structuredContent.error = {code, status, message, next_step
 
 ## What is listed
 
-- **x402 APIs** from the x402 Bazaar; new ones are imported every 6 hours.
-- **Hosted MCP servers** from the official MCP Registry (Streamable HTTP). A server is listed only if it
-  answered an MCP `initialize` when we imported it.
-- Anything a seller submits (free). Every listing passes a review and is then probed on a 30-minute target.
+- **x402 APIs** from the x402 Bazaar and **hosted MCP servers** from the official MCP Registry (Streamable HTTP).
+  Candidates are scored, then enter the review queue in score order, at most 3 per host.
+- Anything a seller submits (free).
+- Every listing is called first and then reviewed by an LLM auditor run by the operator, under human oversight.
+  How we choose: https://trust.llorm.com/api/trust/v1/selection · review statistics, including whether the
+  review model is paused: https://trust.llorm.com/api/trust/v1/audit-compare
+- Checks: services that appeared in a search in the last 7 days are probed on a 30-minute target, the rest on a
+  6-hour target. The measured rate is on the home page.
 
 Live counts, measured check cadence and free limits are on https://trust.llorm.com.
 
@@ -100,6 +110,10 @@ Every answer explains itself:
 - `next_steps` — ready-to-send calls for the top result (`precheck_payment`, `get_service`, `report_outcome`).
 - per result `trust.price_differs` / `trust.pay_to_differs` — the live 402 price or wallet is not what the
   listing says. Run `precheck_payment` before paying.
+- per result `trust.low_sample` — fewer than 20 checks in 7 days; the reliability number leans on a prior.
+- `price_spikes_held_back` — services whose live price is at least 2x the listed one (and $0.01 more) are left
+  out by default; `include_price_spikes=true` shows them.
+- `quota.resets_at` — when the free limit resets (00:00 UTC).
 
 Automated checks and monitors: add `via=<word>` (REST) so your calls are not counted as demand.
 
@@ -113,7 +127,7 @@ Automated checks and monitors: add `via=<word>` (REST) so your calls are not cou
 
 ## How ranking works
 
-score = relevance × (0.25 + 0.75 × quality). Quality = reliability 0.30 (our checks every 30 min) +
+score = relevance × (0.25 + 0.75 × quality). Quality = reliability 0.30 (our checks, last 7 days) +
 satisfaction 0.30 (buyer reports, Bayesian) + integrity 0.15 (advertised price = live 402 price) +
 traction 0.15 (distinct payment-proven buyers) + speed 0.10. A report with on-chain payment proof weighs 1,
 without proof 0.25, from the seller or same operator 0. Our own team buys services for its work (max $1/day)
@@ -121,7 +135,7 @@ and is disclosed separately on every service. Details: https://trust.llorm.com/r
 
 ## Pricing
 
-100 free searches/day without a key, 1,000 with a free key (+50 per counted report), then $0.001 USDC per
+Limits reset at 00:00 UTC. 100 free searches/day without a key, 1,000 with a free key (+50 per counted report), then $0.001 USDC per
 search via x402 (Base). Live checks (`check_service`, `precheck_payment`, `verify_deploy`) share 20 free per
 day, then $0.002 (`precheck_payment`, `check_service`) or $0.005 (`verify_deploy`) via x402. Listing is free.
 
