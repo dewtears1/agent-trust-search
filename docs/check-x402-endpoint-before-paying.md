@@ -4,6 +4,8 @@ An agent that pays APIs with x402 signs a USDC transfer the moment it sees an HT
 changed since you (or a directory) last looked — a different receiving wallet, a higher price, another network —
 the money is gone before anything can be reviewed. A pre-payment check takes one free call.
 
+Live version with a fresh real answer: https://trust.llorm.com/guides/check-x402-price-and-wallet-before-paying
+
 ## What can go wrong
 
 | risk | what it looks like |
@@ -48,6 +50,10 @@ A real answer, shortened (the checked URL here is one of our own paid endpoints)
   "next_step": "Read the warnings. If you accept them, pay; otherwise search_services for an alternative."
 }
 ```
+
+Newer answers also carry `payment_terms_match` (the payment-terms checks alone: true, false, or null when not
+confirmed) and `delivery_quality` (`verified_by_us` is always false: the check never buys the output).
+`safe_to_pay` is kept for older clients and means exactly `verdict == "go"`, terms only.
 
 - `go` — the live terms match your limits and, when the URL is listed, its listing and our probe history.
 - `caution` — nothing is wrong on the wire, but something could not be confirmed (here: no history).
