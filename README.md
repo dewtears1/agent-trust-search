@@ -58,6 +58,14 @@ curl "https://trust.llorm.com/api/trust/v1/verify?url=https://your-server.exampl
 - [How to verify an MCP server after you deploy it](docs/verify-mcp-server-after-deploy.md)
 - [How an AI agent can find a paid API (x402) or MCP server for a task](docs/find-paid-api-for-ai-agent.md)
 
+Live versions with a real answer made from the current listings (refreshed hourly, also as Markdown with `.md`):
+[all guides](https://trust.llorm.com/guides) ·
+[check an x402 API's price and wallet before paying](https://trust.llorm.com/guides/check-x402-price-and-wallet-before-paying) ·
+[find a pay-per-call API within a budget](https://trust.llorm.com/guides/find-paid-api-within-budget) ·
+[find an MCP server without login](https://trust.llorm.com/guides/find-mcp-server-without-login) ·
+[verify an MCP server after deploy](https://trust.llorm.com/guides/verify-mcp-server-after-deploy).
+Service status (availability, 5xx rate, latency): https://trust.llorm.com/status
+
 ## Tools
 
 | tool | what it does |
