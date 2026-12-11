@@ -1,6 +1,7 @@
 # Agent Trust Search
 
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/dewtears1/agent-trust-search)
+[![mcptry](https://mcptry.com/badge/com.llorm/ai-trust)](https://mcptry.com/servers/com.llorm/ai-trust)
 
 Part of **LLORM** (Live Lookup, Observed Reliability for Machines). Check before you call or pay. Measured, not bought.
 
