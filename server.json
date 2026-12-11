@@ -3,8 +3,28 @@
   "name": "com.llorm/ai-trust",
   "title": "Agent Trust Search",
   "description": "Paid API/MCP search ranked by measured uptime and price; x402 pre-payment checks; MCP launch checks.",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "websiteUrl": "https://trust.llorm.com/",
+  "repository": {
+    "url": "https://github.com/dewtears1/agent-trust-search",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/dewtears1/agent-trust-search/main/icon-192.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "192x192"
+      ]
+    },
+    {
+      "src": "https://raw.githubusercontent.com/dewtears1/agent-trust-search/main/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",
