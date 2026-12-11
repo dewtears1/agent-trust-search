@@ -1,5 +1,7 @@
 # Agent Trust Search
 
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/dewtears1/agent-trust-search)
+
 Part of **LLORM** (Live Lookup, Observed Reliability for Machines). Check before you call or pay. Measured, not bought.
 
 Find a paid API or MCP server for a task, ranked by what we **measure** ourselves: uptime, latency, the live x402
