@@ -30,6 +30,20 @@ function ids(msg) {
   return (Array.isArray(msg) ? msg : [msg]).filter((m) => m && typeof m === "object" && "id" in m && m.method).map((m) => m.id);
 }
 
+// When the service cannot be reached, answer what does not need it (initialize, tools/list, ping) from the copy in
+// offline.mjs, so a client or registry inspecting the server still sees its tools. Only for the default endpoint,
+// whose tools the copy describes (AGENT_TRUST_OFFLINE_COPY=1 forces it, for tests).
+import { offlineAnswer } from "./offline.mjs";
+const USE_COPY = URL_ === "https://trust.llorm.com/mcp" || process.env.AGENT_TRUST_OFFLINE_COPY === "1";
+
+function failOrCopy(msg, message) {
+  for (const m of Array.isArray(msg) ? msg : [msg]) {
+    if (!m || typeof m !== "object" || !("id" in m) || !m.method) continue;   // notifications need no answer
+    const copy = USE_COPY ? offlineAnswer(m) : null;
+    if (copy) out(copy); else fail(m.id, message);
+  }
+}
+
 async function forward(msg) {
   const headers = { "Content-Type": "application/json", Accept: "application/json, text/event-stream",
                     "User-Agent": "agent-trust-search-npm" };
@@ -40,7 +54,7 @@ async function forward(msg) {
   try {
     res = await fetch(URL_, { method: "POST", headers, body: JSON.stringify(msg) });
   } catch (e) {
-    for (const id of ids(msg)) fail(id, `cannot reach ${URL_}: ${e.message}`);
+    failOrCopy(msg, `cannot reach ${URL_}: ${e.message}`);
     return;
   }
   sessionId = res.headers.get("mcp-session-id") || sessionId;
@@ -62,7 +76,7 @@ async function forward(msg) {
     if (first && first.result && first.result.protocolVersion) protocolVersion = first.result.protocolVersion;
     out(parsed);
   }
-  if (!answered) for (const id of ids(msg)) fail(id, `HTTP ${res.status} from ${URL_}: not JSON`);
+  if (!answered) failOrCopy(msg, `HTTP ${res.status} from ${URL_}: not JSON`);   // e.g. a proxy's HTML block page
 }
 
 const rl = createInterface({ input: process.stdin, crlfDelay: Infinity });
