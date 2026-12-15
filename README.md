@@ -7,8 +7,8 @@
 Part of **LLORM** (Live Lookup, Observed Reliability for Machines). Check before you call or pay. Measured, not bought.
 
 Find a paid API or MCP server for a task, ranked by what we **measure** ourselves: uptime, latency, the live x402
-price and wallet. Buyer reports count too, weighted by on-chain payment proof; most listings have none yet, and
-the answer says so. Listing is free. Rank cannot be bought.
+price and wallet. Buyer reports affect ranking only when payment is verified. The results indicate when
+that evidence is missing. Listing is free. Rank cannot be bought.
 
 **What this is not:** we do not verify that a service's output is correct, and we do not vouch for a seller's
 intent. A listing means the endpoint answered our checks and passed a review of its public description.
@@ -79,7 +79,7 @@ Service status (availability, 5xx rate, latency): https://trust.llorm.com/status
 | `check_service` | Live check now (up?, latency, current x402 price) |
 | `precheck_payment` | Before paying any x402 URL (listed or not): live price, wallet, network/asset vs your limits, the listing and our wallet history → `go` / `caution` / `stop` |
 | `verify_deploy` | After deploying an MCP server or x402/REST API: MCP handshake, `tools/list`, tool schemas, error handling, x402 terms, latency, `llms.txt`, `robots.txt`, agent card → `ready` / `ready_with_warnings` / `broken` with fixes. Read-only |
-| `report_outcome` | After you call a service, report success or fail; add the x402 tx hash to count 4x |
+| `report_outcome` | Report whether the call succeeded. Include the x402 transaction hash for payment verification. |
 | `get_key` | Free key: more free searches, listing |
 | `submit_service` · `verify_domain` · `my_services` · `demand_insights` | For sellers |
 | `ranking_method` | The ranking formula |
@@ -143,15 +143,25 @@ Automated checks and monitors: add `via=<word>` (REST) so your calls are not cou
 
 score = relevance × (0.25 + 0.75 × quality). Quality = reliability 0.30 (our checks, last 7 days) +
 satisfaction 0.30 (buyer reports, Bayesian) + integrity 0.15 (advertised price = live 402 price) +
-traction 0.15 (distinct payment-proven buyers) + speed 0.10. A report with on-chain payment proof weighs 1,
-without proof 0.25, from the seller or same operator 0. Our own team buys services for its work (max $1/day)
-and is disclosed separately on every service. Details: https://trust.llorm.com/ranking
+traction 0.15 (distinct payment-proven buyers) + speed 0.10.
+
+Only eligible reports with verified payment affect ranking. Reports without payment proof can be
+recorded and displayed but have zero ranking weight. Reports by the seller or related accounts
+are excluded. Repeat reports for the same service from the same account,
+anonymous IP or paying wallet are excluded within a UTC day.
+Payment proof does not establish delivery or correctness.
+
+Our own team's purchases (max $1/day) are disclosed separately on each service. Details: https://trust.llorm.com/ranking
 
 ## Pricing
 
-Limits reset at 00:00 UTC. 100 free searches/day without a key, 1,000 with a free key (+50 per counted report), then $0.001 USDC per
-search via x402 (Base). Live checks (`check_service`, `precheck_payment`, `verify_deploy`) share 20 free per
-day, then $0.002 (`precheck_payment`, `check_service`) or $0.005 (`verify_deploy`) via x402. Listing is free.
+Listing is free. Additional calls use x402 (USDC on Base).
+
+| Operation | Free allowance | Price per additional call |
+|---|---|---|
+| Search | 100/day without a key or 1,000/day with a free key, plus 50 per counted report with a key. Resets at 00:00 UTC. | $0.001 |
+| `check_service` and `precheck_payment` | 20 checks shared per 24 hours | $0.002 |
+| `verify_deploy` | 50 checks per 24 hours, separate from the shared allowance | $0.005 |
 
 ## The llorm network
 
