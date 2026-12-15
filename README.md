@@ -2,6 +2,7 @@
 
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/dewtears1/agent-trust-search)
 [![mcptry](https://mcptry.com/badge/com.llorm/ai-trust)](https://mcptry.com/servers/com.llorm/ai-trust)
+[![agent-trust-search MCP server](https://glama.ai/mcp/servers/dewtears1/agent-trust-search/badge)](https://glama.ai/mcp/servers/dewtears1/agent-trust-search)
 
 Part of **LLORM** (Live Lookup, Observed Reliability for Machines). Check before you call or pay. Measured, not bought.
 
