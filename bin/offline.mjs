@@ -412,7 +412,7 @@ export const TOOLS = [
  {
   "name": "report_outcome",
   "title": "Report how a service call went",
-  "description": "After you call a service, report whether it worked. No key needed: pass the feedback_token from that search result. Add tx_hash of your x402 payment: only payment-proven reports move the ranking. With a key, each counted report also gives you more free searches today.",
+  "description": "Record success or failure after calling a listed service. To read stored evidence use get_service. Send the single-use feedback_token from search or precheck, or service_id with a Bearer key. On expiry (410), get a fresh token. On duplicate (409), stop. Returns recorded, verified_payment, weight and note. Only eligible reports with a verified x402 tx_hash affect ranking. Counted reports with a key earn bonus_searches for today.",
   "inputSchema": {
    "type": "object",
    "properties": {
@@ -605,7 +605,7 @@ export const TOOLS = [
  {
   "name": "update_service",
   "title": "Edit your listing",
-  "description": "Edit a listing you submitted: name, category, tags, description, price_usd, pay_to, network or contact. Send only the fields to change. The url cannot be changed. Needs the key that submitted it.",
+  "description": "Edit a listing you own. Send its id from my_services and at least one field to change. Omitted fields stay unchanged. Use the submitting key as a Bearer token. Returns id, status, changed (field names) and note (review status). On LISTED entries, edits to name, description, category or tags queue a review while the current summary stays visible. The URL is fixed. Use submit_service to add a listing and delist_service to remove one.",
   "inputSchema": {
    "type": "object",
    "properties": {
@@ -734,7 +734,7 @@ export const TOOLS = [
  {
   "name": "demand_insights",
   "title": "See unmet search demand",
-  "description": "Discover what agents searched for in the last 7 days, including popular queries and unmet demand with fewer than two average results. Use this to identify services worth offering. Read-only, no arguments required. Free when your authenticated key owns at least one service with LISTED status. PENDING listings do not qualify. Otherwise, payment is required (default $0.01). For a free public overview, use get_report. To submit your own service, use submit_service.",
+  "description": "Choose what to offer by finding underserved searches over the last 7 days. Among the 200 most frequent queries, see up to 20 top_queries and up to 20 unmet_demand entries with avg_results below 2. Each row gives query, searches and avg_results. Free with a key owning a LISTED service. PENDING alone does not qualify. Otherwise x402 costs $0.01 by default, or access is denied (403) if payments are disabled. For a free market overview use get_report.",
   "inputSchema": {
    "type": "object",
    "properties": {},
@@ -775,7 +775,7 @@ export const TOOLS = [
  {
   "name": "get_report",
   "title": "Get the 7-day market report",
-  "description": "7-day market report: what agents searched for, unmet demand, services whose live x402 price or wallet differs from their listing, and the best measured services. Numbers only; for what changed since the previous day, by service id, use get_news. Free, no key.",
+  "description": "Read the free 7-day market overview without a key. Returns search totals, up to 5 unmet queries searched at least 3 times each, x402 price or wallet mismatches and up to 10 services ranked by quality with 10+ checks each, one per host. Cached for up to 10 minutes. For more query-level demand data use demand_insights. For daily changes by service use get_news.",
   "inputSchema": {
    "type": "object",
    "properties": {},

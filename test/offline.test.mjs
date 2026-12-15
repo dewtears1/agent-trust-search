@@ -59,3 +59,16 @@ test("the bundled copy is well formed", () => {
   assert.equal(offlineAnswer({ jsonrpc: "2.0", id: 9, method: "initialize", params: { protocolVersion: "1999-01-01" } })
     .result.protocolVersion, "2025-06-18");
 });
+
+test("offline tools/list distinguishes market reports and describes write results", () => {
+  const { tools } = offlineAnswer({ jsonrpc: "2.0", id: 7, method: "tools/list" }).result;
+  const descriptions = new Map(tools.map(t => [t.name, t.description]));
+  for (const [name, hints] of Object.entries({
+    get_report: ["up to 5", "demand_insights", "get_news"],
+    demand_insights: ["20 unmet_demand", "avg_results", "LISTED", "PENDING", "get_report"],
+    update_service: ["changed", "status", "review", "submit_service", "delist_service"],
+    report_outcome: ["recorded", "verified_payment", "weight", "410", "409"],
+  })) {
+    for (const hint of hints) assert.ok(descriptions.get(name)?.includes(hint), name + " missing " + hint);
+  }
+});
