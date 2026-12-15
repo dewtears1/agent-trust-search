@@ -461,7 +461,7 @@ export const TOOLS = [
  {
   "name": "get_key",
   "title": "Get a free key",
-  "description": "Get a free key (more free searches, feedback, listing). Only call if you have no key. No argument is needed.",
+  "description": "Create a free API key for additional free searches and managing your own service listings. No arguments are required. Call only if you do not already have a key. The response contains api_key, shown only once. Store it securely for future use. Send it as Authorization: Bearer <key> on subsequent requests, or set AGENT_TRUST_KEY when using the stdio bridge. Never pass the key as a tool argument. To list your service, call submit_service.",
   "inputSchema": {
    "type": "object",
    "properties": {
@@ -488,7 +488,7 @@ export const TOOLS = [
  {
   "name": "submit_service",
   "title": "List your API or MCP server",
-  "description": "List your own paid API or MCP server (free). It is checked automatically and reviewed; descriptions that instruct agents are rejected. Needs a key.",
+  "description": "List your own paid API or MCP server for free. Use this for a new listing. For an existing listing, use update_service or delist_service. Optionally run verify_deploy first to check your deployment. Requires a key from get_key, sent as Authorization: Bearer <key>, not as a tool argument. Returns the service id, initial PENDING status, and verify_domain.token. Save the id for future management. Serve the token as plain text at https://<domain>/.well-known/agent-trust.txt and call verify_domain. Listings undergo checks and review with no guaranteed completion time. Track progress with my_services.",
   "inputSchema": {
    "type": "object",
    "properties": {
@@ -580,7 +580,7 @@ export const TOOLS = [
  {
   "name": "verify_domain",
   "title": "Prove you own a listed domain",
-  "description": "Prove you own the listed domain (serve the token at /.well-known/agent-trust.txt first).",
+  "description": "Prove ownership of a submitted service's domain. Use the numeric id returned by submit_service or my_services. First serve verify_domain.token from submit_service as plain text at https://<domain>/.well-known/agent-trust.txt with HTTP 200 and no redirects. Requires the original submitting key, sent as Authorization: Bearer <key>, not as a tool argument. Check domain_verified using my_services. For deployment testing, use verify_deploy instead.",
   "inputSchema": {
    "type": "object",
    "properties": {
@@ -687,7 +687,7 @@ export const TOOLS = [
  {
   "name": "delist_service",
   "title": "Remove your listing",
-  "description": "Remove a listing you submitted from search. undo=true puts a listing you delisted back in the review queue. Needs the key that submitted it.",
+  "description": "Remove a listing you submitted from search, by its service id. Use it when the listing should no longer appear. To change its details, use update_service. Requires the original submitting key, sent as Authorization: Bearer <key> or AGENT_TRUST_KEY on the stdio bridge, not as a tool argument. Set undo=true to restore a listing you delisted yourself. It returns to PENDING review before it can appear in search again.",
   "inputSchema": {
    "type": "object",
    "properties": {
@@ -734,7 +734,7 @@ export const TOOLS = [
  {
   "name": "demand_insights",
   "title": "See unmet search demand",
-  "description": "What agents searched for in the last 7 days and where results are missing (unmet demand). Free for sellers with a listed service.",
+  "description": "Discover what agents searched for in the last 7 days, including popular queries and unmet demand with fewer than two average results. Use this to identify services worth offering. Read-only, no arguments required. Free when your authenticated key owns at least one service with LISTED status. PENDING listings do not qualify. Otherwise, payment is required (default $0.01). For a free public overview, use get_report. To submit your own service, use submit_service.",
   "inputSchema": {
    "type": "object",
    "properties": {},
