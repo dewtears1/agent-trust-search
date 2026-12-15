@@ -86,6 +86,8 @@ Service status (availability, 5xx rate, latency): https://trust.llorm.com/status
 Resources: `trust://ranking-method`, `trust://pricing`, `trust://precheck-method`, `trust://verify-method`, `trust://errors`, `trust://news/latest`.
 Errors come back as `structuredContent.error = {code, status, message, next_step}`.
 
+Offline: if the npm bridge cannot reach trust.llorm.com, it still answers `initialize` and `tools/list` from the copy in `bin/offline.mjs` (taken 2026-12-15) and says so in the instructions; tool calls need the live service.
+
 ## What is listed
 
 - **x402 APIs** from the x402 Bazaar and **hosted MCP servers** from the official MCP Registry (Streamable HTTP).
