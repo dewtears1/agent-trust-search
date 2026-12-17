@@ -37,9 +37,9 @@ claude mcp add --transport http agent-trust-search https://trust.llorm.com/mcp
 
 **Claude / ChatGPT**: add a custom connector with the URL `https://trust.llorm.com/mcp` (no auth).
 
-**Clients that only speak stdio** (after the npm package is published)
+**Clients that only speak stdio**: the bridge is not on npm yet. Clone this repository and point the client at the file:
 ```json
-{ "mcpServers": { "agent-trust-search": { "command": "npx", "args": ["-y", "agent-trust-search"] } } }
+{ "mcpServers": { "agent-trust-search": { "command": "node", "args": ["/path/to/agent-trust-search/bin/agent-trust-search.mjs"] } } }
 ```
 A dependency-free bridge to the same remote server ([source](bin/agent-trust-search.mjs)). Optional env
 `AGENT_TRUST_KEY` (free key, more searches); `--hub` connects to `https://llorm.com/hub/mcp` instead.
@@ -74,15 +74,21 @@ Service status (availability, 5xx rate, latency): https://trust.llorm.com/status
 
 | tool | what it does |
 |---|---|
-| `search_services` | Ranked paid APIs / MCP servers for a task, each with url, price, how to call, trust evidence and a feedback token |
-| `get_service` | Full evidence for one service: recent checks, quality parts, advertised vs observed price, last error |
+| `search_services` | Ranked paid APIs / MCP servers for a task, each with url, price status, how to call, trust evidence and a feedback token |
+| `get_service` | Full stored evidence for one service: recent checks, quality parts, advertised vs observed price and wallet, task evidence |
 | `check_service` | Live check now (up?, latency, current x402 price) |
 | `precheck_payment` | Before paying any x402 URL (listed or not): live price, wallet, network/asset vs your limits, the listing and our wallet history → `go` / `caution` / `stop` |
-| `verify_deploy` | After deploying an MCP server or x402/REST API: MCP handshake, `tools/list`, tool schemas, error handling, x402 terms, latency, `llms.txt`, `robots.txt`, agent card → `ready` / `ready_with_warnings` / `broken` with fixes. Read-only |
-| `report_outcome` | Report whether the call succeeded. Include the x402 transaction hash for payment verification. |
-| `get_key` | Free key: more free searches, listing |
-| `submit_service` · `verify_domain` · `my_services` · `demand_insights` | For sellers |
-| `ranking_method` | The ranking formula |
+| `verify_deploy` | After deploying an MCP server or x402/REST API: MCP handshake, `tools/list`, tool schemas, error handling, x402 terms, latency, `llms.txt`, `robots.txt`, agent card → `ready` / `ready_with_warnings` / `broken` |
+| `report_outcome` | After you call a service, report success or fail with the single-use feedback token; only reports with a verified transfer affect ranking |
+| `get_news` | Daily changes by service id: live 402 price or wallet changes, listings removed or back, new listings |
+| `get_report` | Free 7-day market overview, no key |
+| `ranking_method` | The ranking formula: quality weights, gates and feedback rules |
+| `get_key` | Free key: more free searches, and managing your own listings |
+| `submit_service` · `verify_domain` · `my_services` · `update_service` · `delist_service` | For sellers: list a service for free, prove the domain, see review status, propose a change, request removal |
+| `seller_management` · `claim_services` | For sellers: private inbox and evidence for your listings; request management of imported listings you operate |
+| `demand_insights` | Topic ranges agents searched for in the last complete week, with no raw queries |
+
+18 tools on `https://trust.llorm.com/mcp` as of 2026-12-18. The server's own `tools/list` is the source of truth.
 
 Resources: `trust://ranking-method`, `trust://pricing`, `trust://precheck-method`, `trust://verify-method`, `trust://errors`, `trust://news/latest`.
 Errors come back as `structuredContent.error = {code, status, message, next_step}`.
