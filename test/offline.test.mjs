@@ -65,7 +65,7 @@ test("offline tools/list distinguishes market reports and describes write result
   const descriptions = new Map(tools.map(t => [t.name, t.description]));
   for (const [name, hints] of Object.entries({
     get_report: ["up to 5", "demand_insights", "get_news"],
-    demand_insights: ["20 unmet_demand", "avg_results", "LISTED", "PENDING", "get_report"],
+    demand_insights: ["unmet_demand", "insufficient_sample", "LISTED", "PENDING", "get_report"],
     update_service: ["changed", "status", "review", "submit_service", "delist_service"],
     report_outcome: ["recorded", "verified_payment", "weight", "410", "409"],
   })) {
