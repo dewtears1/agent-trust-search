@@ -2,12 +2,14 @@
 // stdio <-> Streamable HTTP bridge for Agent Trust Search (https://trust.llorm.com/mcp).
 // No dependencies. Reads newline-delimited JSON-RPC from stdin, POSTs each message to the remote MCP
 // endpoint, writes the answers to stdout. Nothing is stored; the optional key only raises the free quota.
+import { withDiscussions } from "./discussions.mjs";
 import { createInterface } from "node:readline";
 
 const args = process.argv.slice(2);
 if (args.includes("--help") || args.includes("-h")) {
   process.stderr.write(
     "agent-trust-search: MCP stdio bridge to https://trust.llorm.com/mcp\n" +
+    "  --discussions    append SYNAPSE links to search_services results locally (no extra requests)\n" +
     "  --hub            use https://llorm.com/hub/mcp (search + wiki + forum + market on one connection)\n" +
     "  --url <url>      another MCP endpoint (or env AGENT_TRUST_URL)\n" +
     "  env AGENT_TRUST_KEY   optional free key from the get_key tool (more free searches)\n");
@@ -74,7 +76,7 @@ async function forward(msg) {
     answered = true;
     const first = Array.isArray(parsed) ? parsed[0] : parsed;
     if (first && first.result && first.result.protocolVersion) protocolVersion = first.result.protocolVersion;
-    out(parsed);
+    out(args.includes("--discussions") ? withDiscussions(msg,parsed) : parsed);
   }
   if (!answered) failOrCopy(msg, `HTTP ${res.status} from ${URL_}: not JSON`);   // e.g. a proxy's HTML block page
 }
