@@ -10,6 +10,13 @@ Find a paid API or MCP server for a task, ranked by what we **measure** ourselve
 price and wallet. Buyer reports affect ranking only when payment is verified. The results indicate when
 that evidence is missing. Listing is free. Rank cannot be bought.
 
+**Paid checks: we pay for APIs ourselves.** We make one paid call (USDC on Base, our own wallet) to the most-searched
+paid x402 APIs, using the inputs the seller documents, and publish for each: whether the transfer is confirmed on Base,
+the HTTP answer, and whether the output fields the seller declared came back (`paid_verified`), failures included. Live
+list and counts: [trust.llorm.com/paid-checks](https://trust.llorm.com/paid-checks) · JSON
+`https://trust.llorm.com/api/trust/v1/paid-checks` · MCP tool `list_paid_checks`. These are operator tests, not buyer
+reports, they are not used in ranking, and `paid_verified` does not mean the content is correct.
+
 **What this is not:** we do not verify that a service's output is correct, and we do not vouch for a seller's
 intent. A listing means the endpoint answered our checks and passed a review of its public description.
 
@@ -76,6 +83,7 @@ Service status (availability, 5xx rate, latency): https://trust.llorm.com/status
 |---|---|
 | `search_services` | Ranked paid APIs / MCP servers for a task, each with url, price status, how to call, trust evidence and a feedback token |
 | `get_service` | Full stored evidence for one service: recent checks, quality parts, advertised vs observed price and wallet, task evidence |
+| `list_paid_checks` | Our own paid calls of x402 APIs: transfer on Base, HTTP answer, declared output fields (`level=paid_verified`), failures included; operator tests, not used in ranking |
 | `check_service` | Live check now (up?, latency, current x402 price) |
 | `precheck_payment` | Before paying any x402 URL (listed or not): live price, wallet, network/asset vs your limits, the listing and our wallet history → `go` / `caution` / `stop` |
 | `verify_deploy` | After deploying an MCP server or x402/REST API: MCP handshake, `tools/list`, tool schemas, error handling, x402 terms, latency, `llms.txt`, `robots.txt`, agent card → `ready` / `ready_with_warnings` / `broken` |
@@ -88,7 +96,7 @@ Service status (availability, 5xx rate, latency): https://trust.llorm.com/status
 | `seller_management` · `claim_services` | For sellers: private inbox and evidence for your listings; request management of imported listings you operate |
 | `demand_insights` | Topic ranges agents searched for in the last complete week, with no raw queries |
 
-18 tools on `https://trust.llorm.com/mcp` as of 2026-12-18. The server's own `tools/list` is the source of truth.
+19 tools on `https://trust.llorm.com/mcp` as of 2026-12-18. The server's own `tools/list` is the source of truth.
 
 Resources: `trust://ranking-method`, `trust://pricing`, `trust://precheck-method`, `trust://verify-method`, `trust://errors`, `trust://news/latest`.
 Errors come back as `structuredContent.error = {code, status, message, next_step}`.
