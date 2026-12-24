@@ -1,0 +1,35 @@
+{
+  "name": "llorm",
+  "owner": {
+    "name": "LLORM",
+    "email": "contact@llorm.com"
+  },
+  "metadata": {
+    "description": "Agent Trust Search: check MCP servers and paid APIs before an agent calls or pays them",
+    "version": "1.1.0"
+  },
+  "plugins": [
+    {
+      "name": "agent-trust-search",
+      "source": "./",
+      "description": "Find MCP servers and paid APIs that work, and check price, recipient and reliability before your agent calls or pays them. Free, no key, read-only.",
+      "category": "security",
+      "tags": [
+        "mcp",
+        "api-discovery",
+        "payment-check"
+      ]
+    },
+    {
+      "name": "choose-reliable-services",
+      "source": "./plugins/choose-reliable-services",
+      "description": "Find MCP servers and APIs that work for a task, compare them by measured uptime and response time, and get a replacement when one is down. Read-only, free, no key.",
+      "category": "development",
+      "tags": [
+        "mcp",
+        "api-discovery",
+        "uptime"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "agent-trust-search",
+  "version": "1.1.0",
+  "description": "Find MCP servers and paid APIs that work, and check price, recipient and reliability before your agent calls or pays them. Free, no key, read-only.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "agent-trust-search": {
+      "type": "http",
+      "url": "https://trust.llorm.com/mcp",
+      "timeout": 30000,
+      "includeTools": [
+        "search_services",
+        "get_service",
+        "precheck_payment",
+        "check_service",
+        "verify_deploy",
+        "report_outcome"
+      ]
+    }
+  }
+}
