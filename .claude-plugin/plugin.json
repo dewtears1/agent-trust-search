@@ -2,7 +2,7 @@
   "name": "agent-trust-search",
   "displayName": "Agent Trust Search",
   "version": "1.1.0",
-  "description": "Find MCP servers and paid APIs that work, and check price, recipient and reliability before your agent calls or pays them. Free, no key, read-only.",
+  "description": "Find MCP servers and paid APIs by measured uptime and price, and check price, recipient and reliability before your agent calls or pays them. Free without a key up to daily limits. It never signs or sends a payment.",
   "author": {
     "name": "LLORM",
     "email": "contact@llorm.com",

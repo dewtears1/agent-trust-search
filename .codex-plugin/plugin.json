@@ -1,7 +1,7 @@
 {
   "name": "agent-trust-search",
   "version": "1.1.0",
-  "description": "Find MCP servers and paid APIs that work, and check price, recipient and reliability before your agent calls or pays them. Free, no key, read-only.",
+  "description": "Find MCP servers and paid APIs by measured uptime and price, and check price, recipient and reliability before your agent calls or pays them. Free without a key up to daily limits. It never signs or sends a payment.",
   "author": {
     "name": "LLORM",
     "email": "contact@llorm.com",
@@ -23,7 +23,7 @@
   "interface": {
     "displayName": "Agent Trust Search",
     "shortDescription": "Check before you call or pay",
-    "longDescription": "Search about 85,900 MCP servers and paid APIs by what was measured: uptime, latency, live price. Before a paid call, compare the live price, recipient and network with the listing and get go, caution or stop with the reasons. After a deploy, test your own MCP server from outside. Read-only for the services you look up. It never holds, signs or sends a payment, and it does not test whether an answer you buy is correct.",
+    "longDescription": "Search about 85,900 MCP servers and paid APIs (counted 24 December 2026) by what was measured: uptime, latency, live price. Before a paid call, compare the live price, recipient and network with the listing and get go, caution or stop with the reasons. After a deploy, test your own MCP server from outside. Read-only for the services you look up. It never holds, signs or sends a payment, and it does not test whether an answer you buy is correct.",
     "developerName": "LLORM",
     "category": "Developer Tools",
     "capabilities": [
