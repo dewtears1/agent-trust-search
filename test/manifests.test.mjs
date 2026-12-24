@@ -45,9 +45,14 @@ test("skills follow the Agent Skills format", () => {
   }
 });
 
-test("the plugin for app directories stays read-only and free of payment topics", () => {
+// The second plugin connects the directory entrance, which has five read-only tools, no payment tool and never charges.
+// Its texts describe that entrance only, so they name those five tools and nothing about payments.
+test("the second plugin connects the directory entrance and describes only what that entrance does", () => {
   const dir = "plugins/choose-reliable-services";
   assert.equal(json(`${dir}/.mcp.json`).mcpServers["agent-trust-search"].url, "https://trust.llorm.com/mcp/directory/claude");
+  for (const tool of ["search_services", "compare_services", "get_service", "get_service_status", "find_alternatives"]) {
+    assert.ok(text(`${dir}/README.md`).includes("`" + tool + "`"), tool);
+  }
   for (const path of files(dir).filter((p) => /\.(md|json)$/.test(p))) {
     assert.doesNotMatch(text(path), /x402|crypto|usdc|wallet|\bpay(ment|ing|s)?\b/i, path);
   }

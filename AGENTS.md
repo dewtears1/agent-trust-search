@@ -51,7 +51,7 @@ correct, does not vouch for a seller, and cannot refund a payment.
 | `plugin.json`, `mcp.json` | Agent Plugins standard. Keep schema 1.0.0: Codex 0.180.0 refuses 1.1.0 |
 | `.cursor-plugin/` | Cursor |
 | `skills/` | Agent Skills installers and catalogs |
-| `plugins/choose-reliable-services/` | a second, smaller plugin for app directories: five read-only tools, no payment topics. Keep it that way |
+| `plugins/choose-reliable-services/` | a second, smaller plugin. It connects the directory entrance, which has five read-only tools, no payment tool and never charges. Its texts describe that entrance and nothing else |
 | badges in `README.md` | Glama, mcpservers.org and AllMCPs check that they are there |
 
 - The version is the same in `package.json` and every plugin manifest in the root. `npm test` checks it. The plugin in
