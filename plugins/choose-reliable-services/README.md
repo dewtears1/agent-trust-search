@@ -1,4 +1,4 @@
-# Agent Trust Search, the plugin
+# Agent Trust Search: choose a reliable service
 
 Your agent needs an outside API or MCP server. Which one answers right now?
 
