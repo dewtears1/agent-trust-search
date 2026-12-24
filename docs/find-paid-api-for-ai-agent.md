@@ -18,7 +18,7 @@ MCP (`https://trust.llorm.com/mcp`, Streamable HTTP, no auth):
 {"name": "search_services", "arguments": {"query": "convert a PDF to text", "max_price_usd": 0.01}}
 ```
 
-Write the task as a sentence. Filter with `kind` (`x402`, `mcp`, `rest`), `max_price_usd`, `category`, `provider`.
+Write the task in 2 to 5 English words; a whole sentence often finds less. Filter with `kind` (`x402`, `mcp`, `rest`), `max_price_usd`, `category`, `provider`.
 
 ## What each result carries
 
@@ -35,7 +35,7 @@ removed the matches when nothing is returned) and `next_steps` (ready-to-send ca
 
 score = relevance × (0.25 + 0.75 × quality). Quality = reliability 0.30 + buyer satisfaction 0.30 +
 price integrity 0.15 + traction 0.15 + speed 0.10. A buyer report with on-chain payment proof weighs 1,
-without proof 0.25, from the seller 0. Rank cannot be bought; listing is free. Details: https://trust.llorm.com/ranking
+without proof 0 (it is shown, not counted), from the seller 0. Rank cannot be bought; listing is free. Details: https://trust.llorm.com/ranking
 
 ## What is listed
 
@@ -48,7 +48,7 @@ x402 APIs from the x402 Bazaar, hosted MCP servers from the official MCP Registr
 2. `precheck_payment` on its URL — pay only on `go`
    ([guide](check-x402-endpoint-before-paying.md)).
 3. Call the URL, pay the 402 in USDC on Base, retry.
-4. `report_outcome` with the `feedback_token` (and the tx hash, which counts 4x).
+4. `report_outcome` with the `feedback_token` and the tx hash. Without the hash the report is shown but does not count.
 
 ## Limits
 

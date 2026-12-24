@@ -4,18 +4,28 @@
 [![mcptry](https://mcptry.com/badge/com.llorm/ai-trust)](https://mcptry.com/servers/com.llorm/ai-trust)
 [![agent-trust-search MCP server](https://glama.ai/mcp/servers/dewtears1/agent-trust-search/badge)](https://glama.ai/mcp/servers/dewtears1/agent-trust-search)
 
-Part of **LLORM** (Live Lookup, Observed Reliability for Machines). Check before you call or pay. Measured, not bought.
+An MCP server and REST API that lets an AI agent check a paid API or an MCP server **before it calls or pays**. No key, no
+login. It answers four questions:
 
-Find a paid API or MCP server for a task, ranked by what we **measure** ourselves: uptime, latency, the live x402
-price and wallet. Buyer reports affect ranking only when payment is verified. The results indicate when
-that evidence is missing. Listing is free. Rank cannot be bought.
+- **Is this x402 endpoint safe to pay?** A preflight check reads the live price, the `payTo` wallet, the network and the token,
+  and compares them with your limit, the listing and earlier answers: `go`, `caution` or `stop`. It never pays.
+- **Which paid API or MCP server fits my task?** Pay-per-call x402 APIs and MCP servers, ranked by measured uptime, response
+  time and live price. MCP servers that work without a login can be filtered.
+- **What comes back when you pay?** We paid 148 x402 APIs in December 2026 and publish each result, failures too.
+- **Does my own MCP server work for agents after deploy?** One call from outside, with a fix for each problem.
+
+We measure uptime, response time, price and wallet ourselves. Buyer reports affect ranking only when payment is verified. The
+results indicate when that evidence is missing. Listing is free. Rank cannot be bought. Part of **LLORM** (Live Lookup,
+Observed Reliability for Machines).
 
 **Paid checks: we pay for APIs ourselves.** We make one paid call (USDC on Base, our own wallet) to the most-searched
 paid x402 APIs, using the inputs the seller documents, and publish for each: whether the transfer is confirmed on Base,
 the HTTP answer, and whether the output fields the seller declared came back (`paid_verified`), failures included. Live
 list and counts: [trust.llorm.com/paid-checks](https://trust.llorm.com/paid-checks) · JSON
 `https://trust.llorm.com/api/trust/v1/paid-checks` · MCP tool `list_paid_checks`. These are operator tests, not buyer
-reports, they are not used in ranking, and `paid_verified` does not mean the content is correct.
+reports. They do not change a listing's score or place, and `paid_verified` does not mean the content is correct. One result
+has an effect: when a call that we had signed a payment for ends in an HTTP error, the listing carries `do_not_pay` until a
+later call succeeds.
 
 **What this is not:** we do not verify that a service's output is correct, and we do not vouch for a seller's
 intent. A listing means the endpoint answered our checks and passed a review of its public description.
@@ -42,6 +52,11 @@ Two more checks on the same MCP connection:
 claude mcp add --transport http agent-trust-search https://trust.llorm.com/mcp
 ```
 
+As a plugin, with the skill that checks an address before a payment:
+```
+/plugin install agent-trust-search --marketplace dewtears1/agent-trust-search
+```
+
 **Claude / ChatGPT**: add a custom connector with the URL `https://trust.llorm.com/mcp` (no auth).
 
 **Clients that only speak stdio**: the bridge is not on npm yet. Clone this repository and point the client at the file:
@@ -63,9 +78,32 @@ curl "https://trust.llorm.com/api/trust/v1/precheck?url=https://api.example.com/
 curl "https://trust.llorm.com/api/trust/v1/verify?url=https://your-server.example.com/mcp"
 ```
 
+## Common questions, one request each
+
+**Is this x402 endpoint safe to pay?** No check can promise a good answer, but wrong terms can be caught before you sign:
+```bash
+curl "https://trust.llorm.com/api/trust/v1/precheck?url=https%3A%2F%2Fpennyregwatch.com%2Fv1%2Fsearch&max_price_usd=0.004"
+```
+**How do I verify the `payTo` address?** Add `&expect_pay_to=<the wallet you trust>` to the same request. A different live wallet
+gives `stop`. Wallets we saw earlier are at `/api/trust/v1/services/<id>/changes`.
+
+**Is this MCP server up, does it want a login, which tools does it have?** Find it by name, then read its record:
+```bash
+curl "https://trust.llorm.com/api/trust/v1/search?q=deepwiki&kind=mcp"
+curl "https://trust.llorm.com/api/trust/v1/services/41405"
+```
+**What does a pay-per-call web search cost?** From 0.001 to 0.05 USD on 24 December 2026, without an account:
+```bash
+curl "https://trust.llorm.com/api/trust/v1/search?q=web+search&kind=x402&max_price_usd=0.01&budget=strict&per_provider=1&limit=10"
+```
+
 ## Guides
 
 - [How to check an x402 endpoint before your agent pays it](docs/check-x402-endpoint-before-paying.md)
+- [How to verify an x402 payTo address, and how often it changes](docs/verify-x402-payto-address.md)
+- [We paid 148 x402 APIs: what came back](docs/paid-x402-api-test-results.md)
+- [Pay-per-call web search APIs compared by price, uptime and a real paid call](docs/pay-per-call-web-search-apis.md)
+- [How to check an MCP server before you connect it to an agent](docs/check-mcp-server-before-connecting.md)
 - [How to verify an MCP server after you deploy it](docs/verify-mcp-server-after-deploy.md)
 - [How an AI agent can find a paid API (x402) or MCP server for a task](docs/find-paid-api-for-ai-agent.md)
 
@@ -96,7 +134,7 @@ Service status (availability, 5xx rate, latency): https://trust.llorm.com/status
 | `seller_management` · `claim_services` | For sellers: private inbox and evidence for your listings; request management of imported listings you operate |
 | `demand_insights` | Topic ranges agents searched for in the last complete week, with no raw queries |
 
-19 tools on `https://trust.llorm.com/mcp` as of 2026-12-18. The server's own `tools/list` is the source of truth.
+19 tools on `https://trust.llorm.com/mcp` as of 2026-12-24. The server's own `tools/list` is the source of truth.
 
 Resources: `trust://ranking-method`, `trust://pricing`, `trust://precheck-method`, `trust://verify-method`, `trust://errors`, `trust://news/latest`.
 Errors come back as `structuredContent.error = {code, status, message, next_step}`.
@@ -118,7 +156,8 @@ Live counts, measured check cadence and free limits are on https://trust.llorm.c
 
 ## Search in detail
 
-Write the task as a sentence; filler words are ignored and rare words weigh more.
+Write the task in 2 to 5 English words, for example `EU VAT number validation`. A whole sentence is read too, but often finds less:
+in nine tasks we tried both ways on 2026-12-24, the short form showed more usable listings in five and fewer in none.
 
 | parameter | meaning |
 |---|---|
