@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "agent-trust-search",
+  "version": "1.1.0",
+  "description": "Find MCP servers and paid APIs by measured uptime and price, and check price, recipient and reliability before your agent calls or pays them. Free without a key up to daily limits. It never signs or sends a payment.",
+  "author": {
+    "name": "LLORM",
+    "email": "contact@llorm.com",
+    "url": "https://llorm.com"
+  },
+  "homepage": "https://trust.llorm.com",
+  "repository": "https://github.com/dewtears1/agent-trust-search",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "api-discovery",
+    "reliability",
+    "payment-check",
+    "x402",
+    "ai-agents"
+  ]
+}

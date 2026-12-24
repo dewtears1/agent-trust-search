@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "agent-trust-search": {
+      "type": "streamable-http",
+      "url": "https://trust.llorm.com/mcp"
+    }
+  }
+}
