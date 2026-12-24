@@ -2,7 +2,7 @@
 
 The official x402 clients run a hook before they create a payment. This hook sends the resource URL, the recipient that
 is about to be paid and your price cap to Agent Trust Search. It stops the payment unless the answer is `go` and the terms
-your client is about to sign are the ones the service saw. For x402 v2.
+your client is about to sign are the ones the service judged. For x402 v2.
 
 **Python**
 
@@ -40,6 +40,7 @@ client.onBeforePaymentCreation(agentTrustCheck({ maxPriceUsd: 0.05 }));
 | verdict `caution`: something could not be confirmed, for example the URL is not listed | aborted, unless you pass `allow_caution=True` / `allowCaution: true` |
 | the client is about to use another scheme than `exact` | aborted: elsewhere the signed sum can be more than the price of one call, for example a deposit for many calls |
 | your client was shown another amount, recipient, network, asset or scheme than the service | aborted: a seller can show two callers two prices |
+| your client chose another offer of the same 402 than the one the service judged | aborted: the service compares one offer with your cap and the listing, the first USDC offer on Base, and only lists the others |
 | the check times out, fails, or its free allowance is used up | aborted (fail closed) |
 | verdict `go` | the client goes on; its own spend controls still apply |
 
@@ -48,6 +49,10 @@ small calls to a service you already know, keep an allowlist and check it now an
 
 The hook does not read or write x402 `extensions`. It sees no key and no signature. It does not test the quality of what
 you buy.
+
+What leaves your machine: the resource URL as the 402 names it, with its query string, the recipient, your cap and the
+method. The service then requests that URL itself, without paying. Keep credentials and personal data out of the URL of a
+paid request, or do not use the hook for such a request.
 
 ## Try it without a wallet
 

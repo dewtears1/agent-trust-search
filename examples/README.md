@@ -32,8 +32,10 @@ Run on 2026-12-24 against `https://trust.llorm.com`. Nothing was signed or paid.
 | crewai | crewai 1.15.54 | the same |
 | vercel-ai-sdk | ai 7.1.20, @ai-sdk/mcp 2.0.122 | the same |
 
-Two limits of these tests. The two payment hooks read a local copy of a live endpoint's 402; the check behind them was
-live. The part of the framework examples that needs a model key ran with a scripted model (one tool call, then an
+Three limits of these tests. The two payment hooks read a local copy of a live endpoint's 402; the check behind them was
+live. After that run the hooks were made stricter: they now pass only the offer that the service judged, not every offer
+it read from the same 402. That version ran against a local stand-in of the service only (`npm test`), not against the
+live one. The part of the framework examples that needs a model key ran with a scripted model (one tool call, then an
 answer), not with a real one.
 
 ## Settings

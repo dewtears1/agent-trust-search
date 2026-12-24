@@ -5,7 +5,8 @@
     client.on_before_payment_creation(agent_trust_check(max_price_usd=0.05))
 
 Fails closed: 'stop', 'caution', a timeout and an unreachable service all abort the payment. So do terms that differ
-from the ones the service saw, because a seller can show two callers two prices.
+from the ones the service judged, because a seller can show two callers two prices, and one 402 can hold several
+offers of which the service compares only one with your cap and the listing.
 Pass allow_caution=True to let 'caution' through.
 """
 import asyncio
@@ -31,13 +32,23 @@ def _same(a: str, b: str) -> bool:
     return a.lower() == b.lower() if a.startswith("0x") else a == b      # Solana addresses are case-sensitive
 
 
-def _seen_by_the_service(selected, answer: dict) -> bool:
-    """True if the terms about to be signed are among the terms the service read from the same URL (USDC, 6 decimals)."""
-    return any(option.get("scheme") == selected.scheme and option.get("network") == selected.network
-               and _same(option.get("asset") or "", selected.asset) and _same(option.get("pay_to") or "", selected.pay_to)
-               and option.get("price_usd") is not None
-               and round(option["price_usd"] * 1_000_000) == int(selected.amount)
-               for option in (answer.get("observed") or {}).get("payment_options") or [])
+def _same_terms(option: dict, selected) -> bool:
+    """Network, asset, recipient and amount are equal (USDC, 6 decimals)."""
+    return (option.get("network") == selected.network and _same(option.get("asset") or "", selected.asset)
+            and _same(option.get("pay_to") or "", selected.pay_to) and option.get("price_usd") is not None
+            and round(option["price_usd"] * 1_000_000) == int(selected.amount))
+
+
+def _judged_by_the_service(selected, answer: dict) -> bool:
+    """True if the terms about to be signed are the offer the verdict is about.
+
+    `observed.payment_options` lists every offer of the 402, but the verdict compares only one of them with your cap and the
+    listing: the one in `observed.price_usd`, `pay_to`, `network` and `asset` (the first USDC offer on Base). Another offer
+    of the same 402, for example a dearer one on another network, was read and not judged, so it must not pass."""
+    observed = answer.get("observed") or {}
+    return _same_terms(observed, selected) and any(
+        option.get("scheme") == selected.scheme and _same_terms(option, selected)
+        for option in observed.get("payment_options") or [])
 
 
 def agent_trust_check(max_price_usd: float, method: str = "GET", allow_caution: bool = False, timeout: float = 12.0):
@@ -51,13 +62,13 @@ def agent_trust_check(max_price_usd: float, method: str = "GET", allow_caution: 
             return AbortResult(reason=f"agent_trust: scheme {selected.scheme} is not covered by this check")
         try:
             answer = await asyncio.to_thread(_precheck, resource.url, selected.pay_to, max_price_usd, method, timeout)
-            verdict, seen = answer["verdict"], _seen_by_the_service(selected, answer)
+            verdict, judged = answer["verdict"], _judged_by_the_service(selected, answer)
         except Exception as error:
             return AbortResult(reason=f"agent_trust: check unavailable ({type(error).__name__})")
         if verdict != "go" and not (verdict == "caution" and allow_caution):
             return AbortResult(reason=f"agent_trust: {verdict}: {', '.join(answer.get('reasons', [])) or 'see summary'}")
-        if not seen:
-            return AbortResult(reason="agent_trust: these terms differ from the ones the service saw")
+        if not judged:
+            return AbortResult(reason="agent_trust: these terms differ from the ones the service judged")
         return None     # your own spending limits still apply
 
     return before_payment

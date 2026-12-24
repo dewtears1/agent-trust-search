@@ -7,8 +7,9 @@ const skip = process.features?.typescript ? false : "this Node cannot run TypeSc
 
 const terms = { scheme: "exact", network: "eip155:8453", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 payTo: "0x1111111111111111111111111111111111111111", amount: "10000" };
-const observed = { payment_options: [{ scheme: "exact", network: terms.network, asset: terms.asset.toLowerCase(),
-                                       pay_to: terms.payTo, price_usd: 0.01 }] };
+// The service's answer names the offer it judged (price_usd, pay_to, network, asset) and lists every offer it read.
+const judged = { network: terms.network, asset: terms.asset.toLowerCase(), pay_to: terms.payTo, price_usd: 0.01 };
+const observed = { ...judged, payment_options: [{ scheme: "exact", ...judged }] };
 
 test("the payment hook lets a payment through only for checked terms", { skip }, async () => {
   let answer = {}, status = 200;
@@ -26,8 +27,17 @@ test("the payment hook lets a payment through only for checked terms", { skip },
                          { asset: "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359" }]) {
       assert.match((await run(other)).reason, /differ/, JSON.stringify(other));
     }
+    // One 402 with two offers: the service judged the first (0.01 USD on Base) and only listed the second (5 USD on another
+    // network, same recipient). The cap was never compared with the second, so a client that chose it is stopped.
+    const dearer = { network: "eip155:137", asset: "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359", pay_to: terms.payTo, price_usd: 5 };
+    answer = { verdict: "go", observed: { ...judged, payment_options: [{ scheme: "exact", ...judged }, { scheme: "exact", ...dearer }] } };
+    assert.equal(await run(), undefined);
+    assert.match((await run({ network: dearer.network, asset: dearer.asset, amount: "5000000" })).reason, /differ/);
+    // A list of offers without a judged one is not enough either.
+    answer = { verdict: "go", observed: { payment_options: observed.payment_options } };
+    assert.match((await run()).reason, /differ/);
     // A deposit scheme can sign more than the price of one call, so it stops even when the service saw the same terms.
-    answer = { verdict: "go", observed: { payment_options: [{ ...observed.payment_options[0], scheme: "batch-settlement" }] } };
+    answer = { verdict: "go", observed: { ...judged, payment_options: [{ ...observed.payment_options[0], scheme: "batch-settlement" }] } };
     assert.match((await run({ scheme: "batch-settlement" })).reason, /batch-settlement is not covered/);
     answer = { verdict: "go" };
     assert.match((await run()).reason, /differ/);
