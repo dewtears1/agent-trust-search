@@ -17,7 +17,9 @@ const noSigning = { scheme: "exact", createPaymentPayload: async () => ({ x402Ve
 
 for (const cap of [0.05, 0.000001]) {
   const client = new x402Client();
-  client.setSpendControls(false); // demo only: the stand-in scheme declares no assets
+  // Demo only: the stand-in scheme declares no assets, and this demo signs nothing. A real client must keep its spend
+  // controls on; the hook does not replace them.
+  client.setSpendControls(false);
   client.register(required.accepts[0].network, noSigning as never);
   client.onBeforePaymentCreation(agentTrustCheck({ maxPriceUsd: cap }) as never);
   try {

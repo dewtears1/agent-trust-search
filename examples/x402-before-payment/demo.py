@@ -40,7 +40,9 @@ async def main(url: str) -> None:
     for label, cap in (("cap $0.05", 0.05), ("cap $0.000001", 0.000001)):
         client = x402Client()
         client.register("eip155:*", NoSigning())
-        client.set_spend_controls(False)    # demo only: the stand-in scheme declares no assets
+        # Demo only: the stand-in scheme declares no assets, and this demo signs nothing. A real client must keep its
+        # spend controls on; the hook does not replace them.
+        client.set_spend_controls(False)
         client.on_before_payment_creation(agent_trust_check(max_price_usd=cap))
         try:
             await client.create_payment_payload(required)

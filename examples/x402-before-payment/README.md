@@ -54,6 +54,16 @@ What leaves your machine: the resource URL as the 402 names it, with its query s
 method. The service then requests that URL itself, without paying. Keep credentials and personal data out of the URL of a
 paid request, or do not use the hook for such a request.
 
+## Known limits
+
+- Only USDC on Base can get `go`. An offer on another network or in another token gets `caution` at best, so the hook
+  aborts it unless you allow `caution`.
+- A Solana offer never passes, with `caution` allowed too: the service's answer cuts a network name at 32 characters,
+  and Solana's is longer, so it never equals the one your client holds. Tested on 2026-12-24 with the service's code and
+  a made-up Solana offer, not against a live endpoint.
+- The demos switch the client's spend controls off, because their stand-in scheme declares no assets. Do not copy that
+  line: a real client keeps its spend controls on, and the hook does not replace them.
+
 ## Try it without a wallet
 
 `demo.py` and `demo.ts` fetch a real 402 answer, run the hook twice (with a cap of $0.05 and with a cap that is too low)
