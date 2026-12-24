@@ -42,4 +42,8 @@ for (const service of candidates.slice(0, 2)) {
     console.log("         The terms match. Whether to pay is still your decision.");
     break;
   }
+  // "caution": something could not be confirmed. "stop" or "unavailable": a check failed, or the check itself did.
+  console.log(answer.verdict === "caution"
+    ? "         Something could not be confirmed. Do not pay automatically: read the reasons or ask a person."
+    : "         Do not pay this one.");
 }

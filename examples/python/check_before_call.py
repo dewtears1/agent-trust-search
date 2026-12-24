@@ -50,3 +50,7 @@ if __name__ == "__main__":
         if ok:
             print("         The terms match. Whether to pay is still your decision.")
             break
+        if answer["verdict"] == "caution":
+            print("         Something could not be confirmed. Do not pay automatically: read the reasons or ask a person.")
+        else:       # 'stop', or the check itself failed
+            print("         Do not pay this one.")
