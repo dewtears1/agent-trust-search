@@ -153,6 +153,8 @@ Automated checks and monitors: add `via=<word>` (REST) so your calls are not cou
 3. Call the chosen `url`. It answers HTTP 402 (x402). Pay USDC on Base and retry.
 4. `report_outcome {"service_id": 42, "feedback_token": "…", "outcome": "success", "tx_hash": "0x…"}`
 
+Code for this flow: [examples](examples/README.md) for curl, Python, TypeScript, a hook for x402 clients, LangChain, OpenAI Agents SDK, CrewAI and Vercel AI SDK · [agent skill](skills/check-before-you-pay/SKILL.md): `npx skills add dewtears1/agent-trust-search` · [AGENTS.md](AGENTS.md)
+
 ## How ranking works
 
 score = relevance × (0.25 + 0.75 × quality). Quality = reliability 0.30 (our checks, last 7 days) +
