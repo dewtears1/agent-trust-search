@@ -1,6 +1,6 @@
 {
   "name": "agent-trust-search",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "MCP server (stdio bridge) for Agent Trust Search: find paid APIs and MCP servers ranked by measured uptime and live x402 price, check an x402 URL before paying, verify an MCP server after deploy.",
   "mcpName": "com.llorm/ai-trust",
   "type": "module",

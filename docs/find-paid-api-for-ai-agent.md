@@ -12,7 +12,7 @@ No key. REST:
 curl "https://trust.llorm.com/api/trust/v1/search?q=convert+a+PDF+to+text&max_price_usd=0.01"
 ```
 
-MCP (`https://trust.llorm.com/mcp`, Streamable HTTP, no auth):
+MCP (`https://trust.llorm.com/mcp?profile=buy`, Streamable HTTP, no auth, four tools and compact answers):
 
 ```json
 {"name": "search_services", "arguments": {"query": "convert a PDF to text", "max_price_usd": 0.01}}

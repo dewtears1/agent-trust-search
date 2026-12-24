@@ -2,7 +2,7 @@
 
 > Hosted MCP server and REST API that lets an AI agent check MCP servers and paid (x402) APIs before calling or paying them: measured uptime, latency and live price, price and recipient mismatches, and tests of a deployed MCP server. Free without a key. It never signs or sends a payment and does not test whether an answer is correct.
 
-MCP endpoint: https://trust.llorm.com/mcp (Streamable HTTP, no auth). REST: https://trust.llorm.com/api/trust/v1/search?q=<task> and /precheck?url=<x402 url>.
+MCP endpoint for an agent that buys: https://trust.llorm.com/mcp?profile=buy (Streamable HTTP, no auth, four tools, compact answers). All tools: https://trust.llorm.com/mcp. REST: https://trust.llorm.com/api/trust/v1/search?q=<task> and /precheck?url=<x402 url>.
 
 ## Start here
 
