@@ -246,6 +246,7 @@ https://trust.llorm.com/sellers. Prove your domain, get a live
 badge, and see what agents search for and cannot find.
 
 [![AllMCPs Verified](https://allmcps.com/api/badge/agent-trust-search)](https://allmcps.com/mcp/agent-trust-search?verify=2632b3a8-50a0-4210-975c-c8183c9ace60)
+[![M8ven Score](https://m8ven.ai/badge/mcp/dewtears1/agent-trust-search)](https://m8ven.ai/mcp/dewtears1/agent-trust-search?s=readme)
 
 ## Independence
 
