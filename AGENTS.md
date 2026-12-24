@@ -29,8 +29,8 @@ Rules to build into the project:
 6. Do not send credentials, private URLs or personal data in a query.
 7. Free limits are per IP address or key: 100 searches a day (reset 00:00 UTC), 20 checks and 50 deploy tests per rolling
    24 hours. Read `quota` in the answer. Past the limit the service answers HTTP 402 with a price; do not pay it unasked.
-8. In tests and monitors add `via=check` to REST calls, or `"_meta": {"via": "check"}` to MCP `tools/call` params, so that
-   they are not counted as demand.
+8. In tests and monitors add `via=automation` to REST calls, or `"_meta": {"via": "automation"}` to MCP `tools/call`
+   params, so that they are not counted as demand. A `report_outcome` sent with that mark is a preview and is not saved.
 
 Do not claim more than the service does: it reads payment terms and availability. It does not test whether an answer is
 correct, does not vouch for a seller, and cannot refund a payment.

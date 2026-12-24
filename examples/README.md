@@ -42,5 +42,5 @@ answer), not with a real one.
 
 `AGENT_TRUST_BASE` changes the address of the service (default `https://trust.llorm.com`), for a proxy or a test double.
 
-Running these in CI or a monitor? Add `via=check` to REST calls, or `"_meta": {"via": "check"}` to the params of an MCP
-`tools/call`, so that they are not counted as demand.
+Running these in CI or a monitor? Add `via=automation` to REST calls, or `"_meta": {"via": "automation"}` to the params of
+an MCP `tools/call`, so that they are not counted as demand.
