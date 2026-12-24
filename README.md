@@ -157,7 +157,7 @@ Live counts, measured check cadence and free limits are on https://trust.llorm.c
 
 ## Search in detail
 
-Write the task in 2 to 5 English words, for example `EU VAT number validation`. A whole sentence is read too.
+Write the task in 2 to 5 English words, for example `EU VAT number validation`. A whole sentence often finds less, or nothing.
 
 | parameter | meaning |
 |---|---|
