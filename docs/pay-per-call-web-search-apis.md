@@ -95,7 +95,7 @@ fields, and `paid_check` where we have bought a call.
 - Then check the one you choose: `GET /api/trust/v1/precheck?url=<url>&max_price_usd=<price_usd>` and pay only on `go`.
 - MCP servers for web search that list their tools without a login: `GET /api/trust/v1/search?q=web+search&kind=mcp&auth=none&per_provider=1&limit=10`
   (nine servers on 2026-12-24 at 01:08 UTC). A tool of such a server can still ask for payment when you call it.
-- Over MCP: server `https://trust.llorm.com/mcp`, tool `search_services`, arguments
+- Over MCP: server `https://trust.llorm.com/mcp?profile=buy`, tool `search_services`, arguments
   `{"query": "web search", "kind": "x402", "max_price_usd": 0.01, "budget": "strict"}`.
 
 ## Where the numbers come from

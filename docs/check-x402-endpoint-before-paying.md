@@ -115,7 +115,7 @@ GET https://trust.llorm.com/api/trust/v1/precheck?url=<address, percent-encoded>
 - Add `expect_pay_to=<wallet>` if you know which wallet should be paid.
 - Pay only on `"verdict": "go"`. Read `observed.price_usd` and `observed.pay_to` and compare them with the 402 you sign.
 - On `stop`: `GET https://trust.llorm.com/api/trust/v1/search?q=<task>&kind=x402&max_price_usd=<limit>` lists other providers.
-- Over MCP: server `https://trust.llorm.com/mcp`, tool `precheck_payment`, arguments `{"url": "...", "max_price_usd": 0.004}`.
+- Over MCP: server `https://trust.llorm.com/mcp?profile=buy`, tool `precheck_payment`, arguments `{"url": "...", "max_price_usd": 0.004}`.
 - After 20 free checks in 24 hours a check costs 0.002 USD. The answer's `quota` says how many are left.
 
 ---

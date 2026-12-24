@@ -24,8 +24,8 @@ live payment terms and compares them with the seller's listing, its own earlier 
      --data-urlencode "method=GET"
    ```
 
-   With MCP (`https://trust.llorm.com/mcp?profile=precheck`, no key), call `precheck_payment` with the same four
-   arguments. Use `method=POST` if the paid request is a POST.
+   With MCP (`https://trust.llorm.com/mcp?profile=buy`, no key), call `precheck_payment` with the same four arguments. The
+   same connection has `search_services`, `get_service` and `report_outcome`. Use `method=POST` if the paid request is a POST.
 
 2. Act on `verdict`:
 

@@ -9,8 +9,9 @@ No account, no key, no wallet. Nothing needs to be installed.
 
 | need | use |
 |---|---|
-| MCP endpoint (Streamable HTTP) | `https://trust.llorm.com/mcp` |
-| the same with only the 4 check tools | `https://trust.llorm.com/mcp?profile=precheck` |
+| MCP endpoint for an agent that finds, checks and pays (Streamable HTTP) | `https://trust.llorm.com/mcp?profile=buy`: `search_services`, `get_service`, `precheck_payment`, `report_outcome`, with compact answers |
+| all tools, with the deploy check, seller tools and news | `https://trust.llorm.com/mcp` |
+| only the 4 check tools | `https://trust.llorm.com/mcp?profile=precheck` |
 | REST | `https://trust.llorm.com/api/trust/v1/search?q=…`, `/precheck?url=…`, `/verify?url=…` |
 | OpenAPI 3 | `https://trust.llorm.com/openapi.json` |
 | stdio only | `node bin/agent-trust-search.mjs` from a clone, or `npx -y mcp-remote https://trust.llorm.com/mcp` |

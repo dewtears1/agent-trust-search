@@ -108,7 +108,7 @@ GET https://trust.llorm.com/api/trust/v1/precheck?url=<address, percent-encoded>
   the wallets, newest first, with the time we first saw each. Tested on listing 2307 on 2026-12-24 at 00:41 UTC.
 - The changes of a day as JSON: `GET https://trust.llorm.com/news/latest.json`, the item whose `id` ends in `payment-terms`. Its
   `count` is the number of listings, its `services` name at most 20 of them. For a listing you use, read its own `/changes`.
-- Over MCP: server `https://trust.llorm.com/mcp`, tool `precheck_payment`, argument `expect_pay_to`.
+- Over MCP: server `https://trust.llorm.com/mcp?profile=buy`, tool `precheck_payment`, argument `expect_pay_to`.
 
 ## Where the numbers come from
 
