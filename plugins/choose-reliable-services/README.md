@@ -1,6 +1,6 @@
 # Agent Trust Search, the plugin
 
-Your agent needs an outside API or MCP server. Which one works right now?
+Your agent needs an outside API or MCP server. Which one answers right now?
 
 This plugin adds a read-only connection to [Agent Trust Search](https://trust.llorm.com) and one skill that tells the agent
 when and how to use it. No account, no key, no cost.
@@ -20,7 +20,7 @@ when and how to use it. No account, no key, no cost.
 
 ## Try
 
-- "Find an MCP server for web search that works without a login."
+- "Find an MCP server for web search that needs no login."
 - "Is this service reliable? Compare it with two others."
 - "The weather API is down. What else can I use?"
 

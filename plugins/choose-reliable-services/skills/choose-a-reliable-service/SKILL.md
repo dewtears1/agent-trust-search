@@ -1,6 +1,6 @@
 ---
 name: choose-a-reliable-service
-description: Pick an MCP server or API that really works before relying on it. Use when a task needs an outside API or MCP server, when the user asks whether a service is reliable or up, when several services must be compared, or when a service in use fails and needs a replacement. Compares measured uptime, response time and login needs. Read-only and free.
+description: Pick an MCP server or API by what was measured before relying on it: whether it answered our checks, how fast, and whether it needs a login. Use when a task needs an outside API or MCP server, when the user asks whether a service is reliable or up, when several services must be compared, or when a service in use fails and needs a replacement. Compares measured uptime, response time and login needs. Read-only and free.
 compatibility: Needs the agent-trust-search MCP server that comes with this plugin.
 ---
 

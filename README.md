@@ -8,9 +8,10 @@ An MCP server and REST API that lets an AI agent check a paid API or an MCP serv
 login. It answers four questions:
 
 - **Is this x402 endpoint safe to pay?** A preflight check reads the live price, the `payTo` wallet, the network and the token,
-  and compares them with your limit, the listing and earlier answers: `go`, `caution` or `stop`. It never pays.
+  and compares them with your limit, the listing and earlier answers: `go`, `caution` or `stop`. A `go` means the terms match,
+  not that the answer you buy will be good. It never pays.
 - **Which paid API or MCP server fits my task?** Pay-per-call x402 APIs and MCP servers, ranked by measured uptime, response
-  time and live price. MCP servers that work without a login can be filtered.
+  time and live price. MCP servers that list their tools without a login can be filtered.
 - **What comes back when you pay?** We paid 148 x402 APIs in December 2026 and publish each result, failures too.
 - **Does my own MCP server work for agents after deploy?** One call from outside, with a fix for each problem.
 
