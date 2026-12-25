@@ -1,7 +1,7 @@
 {
   "name": "choose-reliable-services",
   "displayName": "Agent Trust Search: choose a reliable service",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Find MCP servers and APIs for a task, compare them by measured uptime and response time, and get a replacement when one is down. Read-only, free, no key.",
   "author": {
     "name": "LLORM",
@@ -13,5 +13,8 @@
   "license": "MIT",
   "keywords": ["mcp", "api-discovery", "reliability", "uptime", "ai-agents"],
   "icon": "./.claude-plugin/icon.png",
-  "privacyPolicyUrl": "https://trust.llorm.com/privacy"
+  "privacyPolicyUrl": "https://trust.llorm.com/privacy",
+  "termsOfServiceUrl": "https://trust.llorm.com/terms",
+  "supportUrl": "https://trust.llorm.com/contact",
+  "documentationUrl": "https://trust.llorm.com/docs"
 }
