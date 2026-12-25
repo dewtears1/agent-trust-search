@@ -1,5 +1,7 @@
 name: publish to npm
-# Runs when a GitHub release is published (or by hand). Needs the repository secret NPM_TOKEN.
+# Runs when a GitHub release is published (or by hand). Publishes by npm trusted publishing (OIDC): no token and no secret.
+# The package's settings on npmjs.com must name this repository and this file as its trusted publisher, with publishing allowed.
+# npm 11.5.1 or later does the exchange (a current Node 24 should bring it; the step below prints the version). Do not set NODE_AUTH_TOKEN here: a token would be used instead.
 on:
   release: { types: [published] }
   workflow_dispatch:
@@ -10,8 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 20, registry-url: "https://registry.npmjs.org" }
+        with: { node-version: 24, registry-url: "https://registry.npmjs.org" }
       - run: npm test
-      - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - run: npm --version
+      - run: npm publish --access public
