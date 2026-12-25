@@ -42,6 +42,10 @@ test("skills follow the Agent Skills format", () => {
     assert.match(name, /^[a-z0-9]+(-[a-z0-9]+)*$/);
     assert.ok(field("description").length > 0 && field("description").length <= 1024);
     assert.ok(field("compatibility").length <= 500);
+    // YAML ends an unquoted value at ": " and at " #": one of them, and strict readers see no name and no description.
+    for (const line of front.trim().split("\n")) {
+      assert.doesNotMatch(line.replace(/^[\w-]+: /, ""), /^[^"'[{|>].*(: | #)/, `${folder}/${name}: ${line.slice(0, 60)}`);
+    }
   }
 });
 
