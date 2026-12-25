@@ -57,6 +57,8 @@ test("the second plugin connects the directory entrance and describes only what 
   for (const tool of ["search_services", "compare_services", "get_service", "get_service_status", "find_alternatives"]) {
     assert.ok(text(`${dir}/README.md`).includes("`" + tool + "`"), tool);
   }
+  // Claude's directory blocks a manifest field outside its list unless the organization is Verified ("network", 2026-12-25)
+  assert.equal(json(`${dir}/.claude-plugin/plugin.json`).network, undefined);
   for (const path of files(dir).filter((p) => /\.(md|json)$/.test(p))) {
     assert.doesNotMatch(text(path), /x402|crypto|usdc|wallet|\bpay(ment|ing|s)?\b/i, path);
   }
