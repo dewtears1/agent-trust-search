@@ -34,7 +34,9 @@ def may_pay(url: str, max_price_usd: float, expect_pay_to: str = "") -> tuple:
         answer = get("/precheck", url=url, max_price_usd=max_price_usd, expect_pay_to=expect_pay_to or None)
     except (urllib.error.URLError, TimeoutError, ValueError) as error:
         return False, {"verdict": "unavailable", "summary": str(error)}
-    return answer.get("verdict") == "go", answer
+    if not isinstance(answer, dict) or answer.get("verdict") not in ("go", "caution", "stop"):
+        return False, {"verdict": "unavailable", "summary": "Missing or invalid verdict."}
+    return answer["verdict"] == "go", answer
 
 
 if __name__ == "__main__":

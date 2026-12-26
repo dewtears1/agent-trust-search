@@ -11,16 +11,19 @@ how fast, and whether it can be used without a login. Look before you connect.
 
 ## Steps
 
-1. **Search** with `search_services`. Put the task into `query` in 2 to 5 English words. Use `kind: "mcp"` for MCP servers. Add
-   `auth: "none"` when no person is there to sign in.
-2. **Compare** the best two to five with `compare_services`, using the numeric IDs from the search.
-3. **Read the evidence** of your choice with `get_service`: number of checks, uptime, the time of the last check, and what
-   is not known.
-4. **Ask before you connect.** Tell the user which service you chose, why, and what it can see. Do not install or connect
-   anything without their yes.
-
-When a service fails: `get_service_status` shows whether our own recent checks failed too. `find_alternatives` returns
-services from other providers for the same task.
+1. For a supplied numeric catalog ID, go straight to the requested lookup. Otherwise use `search_services`
+   with a task in `query`. Example for MCP servers: `{"query":"convert PDF to text","kind":"mcp","limit":5}`.
+   Keep access, input, output and direction constraints. Add `auth: "none"` when no login is available.
+2. Use only numeric IDs supplied by the user or returned by the catalog. Never guess an ID from a hostname.
+   If nothing matches, say what is missing and stop. For a single match skip comparison.
+3. For two to five distinct matching IDs, use `compare_services` with an array in `ids`. A tie has no sole winner.
+   For one record use `get_service` with a single number in `id`. Keep missing observations unknown.
+4. To check an outage use `get_service_status` with one `id` and give the time of the stored observation.
+   For a replacement use `find_alternatives` with `id`, the original task in `task` and `same_kind: true`.
+   Check price and access constraints locally. If `qualified_ids` is empty, report zero qualified options.
+   Keep unconfirmed results separate and never recommend a reverse-direction match.
+5. If a field is invalid, correct it once from the current result or ask for the missing value.
+   Never repeat the same invalid call. Do not install, connect, or contact a provider.
 
 ## How to report the result
 

@@ -1,9 +1,12 @@
 # Examples
 
+[Choose a connection and check a local installation](client-setup.md)
+
 All of them are read-only: no wallet, no key for this service, nothing is ever signed or paid.
 
 | folder | needs | run |
 |---|---|---|
+| [Review two archived decisions](python/review_decisions.md) | Python 3.9+, offline | `python python/review_decisions.py --example` |
 | [quickstart.sh](quickstart.sh) | curl | `./quickstart.sh` |
 | [python](python/check_before_call.py) | Python 3.9+ | `python check_before_call.py "web search" 0.05` |
 | [typescript](typescript/check-before-call.ts) | Node 22.18+ (or `npx tsx`) | `node check-before-call.ts "web search" 0.05` |
