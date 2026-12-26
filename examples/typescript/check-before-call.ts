@@ -26,7 +26,11 @@ export async function find(task: string, maxPriceUsd: number): Promise<Service[]
 /** Only the verdict "go" allows a payment. A failed check is not a go. */
 export async function check(url: string, maxPriceUsd: number): Promise<Check> {
   try {
-    return await get<Check>("/precheck", { url, max_price_usd: maxPriceUsd });
+    const answer = await get<Check | null>("/precheck", { url, max_price_usd: maxPriceUsd });
+    if (!answer || !["go", "caution", "stop"].includes(answer.verdict)) {
+      return { verdict: "unavailable", summary: "Missing or invalid verdict." };
+    }
+    return answer;
   } catch (error) {
     return { verdict: "unavailable", summary: String(error) };
   }

@@ -1,6 +1,6 @@
 {
   "name": "agent-trust-search",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Find MCP servers and paid APIs by measured uptime and price, and check price, recipient and reliability before your agent calls or pays them. Free without a key up to daily limits. It never signs or sends a payment.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {

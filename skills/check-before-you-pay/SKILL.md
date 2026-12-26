@@ -6,7 +6,11 @@ compatibility: Needs HTTPS access to trust.llorm.com through curl, any HTTP tool
 
 # Check before you pay
 
-An x402 payment cannot be taken back once it settles. Spend one free request first.
+Use only a public HTTPS endpoint supplied by the user or returned for the chosen listing. Never submit an
+example or placeholder URL, a bare hostname, a catalog ID or a private endpoint. If the endpoint is missing
+or contains a credential, ask for a public URL before proceeding. Do not put a placeholder on the network.
+Use this workflow only with a connection that exposes `precheck_payment` or an authorized REST client.
+The directory profile only reads saved checks. Never switch to a more capable connection without consent.
 
 The service behind this skill is Agent Trust Search (https://trust.llorm.com). It requests the URL itself, reads the
 live payment terms and compares them with the seller's listing, its own earlier observations and your limits.
@@ -35,7 +39,7 @@ live payment terms and compares them with the seller's listing, its own earlier 
    | `caution` | Do not pay automatically. Read `reasons`. Ask the person or policy that owns the budget. |
    | `stop` | Do not pay. Tell the user which `reasons` were given. Look for another service (below). |
 
-3. Pay exactly what was checked. If the 402 you are about to sign shows another price, `payTo`, network or asset than
+3. Do not sign or send a payment. Report the terms that were checked. If the 402 you are about to sign shows another price, `payTo`, network or asset than
    `observed`, stop and check again.
 
 ## When the check itself fails
