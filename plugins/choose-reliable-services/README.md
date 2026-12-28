@@ -14,10 +14,7 @@ when and how to use it. No account, no key, no cost.
 
 ## Install
 
-```
-/plugin marketplace add dewtears1/agent-trust-search
-/plugin install choose-reliable-services@llorm
-```
+Install it from the plugin directory in Claude. Other ways are in the README of this repository.
 
 ## Try
 
@@ -32,7 +29,7 @@ are checked by asking the service from outside; the texts in them come from the 
 
 ## Data
 
-A search sends the search text to trust.llorm.com; other lookups send listing IDs and an alternative search can include your task. IP addresses and search texts are
+A search sends the search text to Agent Trust Search; other lookups send listing IDs, and an alternative search can include your task. IP addresses and search texts are
 removed from the logs after 30 days. [Privacy](https://trust.llorm.com/privacy) · [Terms](https://trust.llorm.com/terms) · contact@llorm.com
 
 MIT license.
