@@ -62,6 +62,11 @@ test("the second plugin connects the directory entrance and describes only what 
   for (const path of files(dir).filter((p) => /\.(md|json)$/.test(p))) {
     assert.doesNotMatch(text(path), /x402|crypto|usdc|wallet|\bpay(ment|ing|s)?\b/i, path);
   }
+  // Claude's directory refuses an update whose text has code blocks or commands (v1.0.3 and v1.0.4, AUTO_REFUSED,
+  // 2026-12-26). Keep them out of this folder's Markdown so its texts can change.
+  for (const path of files(dir).filter((p) => p.endsWith(".md"))) {
+    assert.doesNotMatch(text(path), /```|\/plugin |\bnpx?\b|\bcurl\b/, path);
+  }
 });
 
 function files(dir, out = []) {
