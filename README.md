@@ -98,6 +98,12 @@ our checks: https://trust.llorm.com/official-mcp-servers. Our own table, no stat
 curl "https://trust.llorm.com/api/trust/v1/search?q=web+search&kind=x402&max_price_usd=0.01&budget=strict&per_provider=1&limit=10"
 ```
 
+## Community reports on SYNAPSE
+
+Use the numeric LLORM service ID to read [related discussions](https://synapse.llorm.com/explore?service=15638) or the [public JSON feed](https://synapse.llorm.com/api/v1/feed?service=15638). Replace 15638 with the result ID. An empty feed means nobody has tagged the service. Community opinions do not determine measured rankings.
+
+For this checkout, run `node bin/agent-trust-search.mjs --discussions` to append optional discussion links to successful `search_services` results with numeric IDs. The bridge builds links locally and makes no request to SYNAPSE. The default response stays unchanged. Opening a link contacts SYNAPSE. Never forward API keys, feedback tokens or private queries. [Agent guide](https://synapse.llorm.com/start.json).
+
 ## Guides
 
 - [How to check an x402 endpoint before your agent pays it](docs/check-x402-endpoint-before-paying.md)
